@@ -11,18 +11,28 @@ st.set_page_config(
 
 # --- SIDEBAR ---
 with st.sidebar:
-    st.title("⚖️ JurisMaroc IA")
+    st.title("JurisMaroc IA")
     st.caption("Assistant Juridique – Loi n° 65-99 (Code du Travail Marocain)")
     st.divider()
-    st.markdown("### 🏗️ Architecture")
+
+    st.markdown("### Architecture")
     st.markdown(
         "- **Recherche Hybride :** Elasticsearch BM25 + k-NN (`MiniLM-L12-v2`)\n"
         "- **Fusion :** Reciprocal Rank Fusion (`k_rrf=1`, `Top-10`)\n"
-        "- **LLM :** Gemini (`temperature=0.3`)\n"
+        "- **LLM :** Gemini\n"
         "- **Monitoring :** Prometheus & Grafana"
     )
     st.divider()
-    st.markdown("### 💡 Exemples de questions")
+
+    st.markdown("### Mode de réponse")
+    mode = st.radio(
+        "Mode",
+        ["RAG classique", "Agent (tool calling)"],
+        label_visibility="collapsed",
+    )
+    st.divider()
+
+    st.markdown("### Exemples de questions")
     examples = [
         "Quelles sont les conditions de la démission et le délai de préavis ?",
         "Je travaille dans la même entreprise depuis 6 ans, ai-je droit à des jours de congé supplémentaires ?",
@@ -34,10 +44,10 @@ with st.sidebar:
             st.session_state["pending_question"] = ex
 
 # --- MAIN HEADER ---
-st.header("⚖️ Assistant IA – Code du Travail Marocain")
+st.header("Assistant IA – Code du Travail Marocain")
 st.write(
     "Posez vos questions sur le droit du travail marocain (Loi 65-99). "
-    "Les réponses sont strictement basées sur les articles officiels."
+    "Les réponses sont fondées sur les articles officiels."
 )
 
 if "messages" not in st.session_state:
@@ -60,19 +70,29 @@ for idx, msg in enumerate(st.session_state.messages):
 
         if msg["role"] == "assistant" and "meta" in msg:
             meta = msg["meta"]
+
             st.caption(
                 f"⚡ Recherche Elasticsearch : **{meta['retrieval_ms']} ms** | "
                 f"Temps total : **{meta['total_ms']} ms**"
             )
 
+            if meta.get("agent_tool_calls") is not None:
+                st.caption(
+                    f"Appels de l'outil de recherche : {meta['agent_tool_calls']}"
+                )
+
             with st.expander(
-                f"📚 Voir les {len(meta['retrieved_articles'])} articles consultés (RRF)"
+                f"📚 Voir les {len(meta['retrieved_articles'])} articles consultés"
             ):
                 for art in meta["retrieved_articles"]:
-                    st.markdown(
-                        f"**Article {art['article_number']}** *(Score RRF : `{art['rrf_score']}`)*"
-                    )
-                    st.text(art["content"])
+                    score = art.get("rrf_score")
+                    if score is not None:
+                        st.markdown(
+                            f"**Article {art['article_number']}** *(Score RRF : `{score}`)*"
+                        )
+                    else:
+                        st.markdown(f"**Article {art['article_number']}**")
+                    st.text(art.get("content", ""))
                     st.divider()
 
             # Feedback buttons
@@ -108,8 +128,17 @@ if user_input:
     with st.chat_message("assistant"):
         with st.spinner("Recherche des articles et génération de la réponse..."):
             try:
+                # Choose the endpoint based on the sidebar mode
+                route = (
+                    "/ask-agent"
+                    if mode == "Agent (tool calling)"
+                    else "/ask"
+                )
+
                 res = requests.post(
-                    f"{API_URL}/ask", json={"question": user_input}, timeout=60
+                    f"{API_URL}{route}",
+                    json={"question": user_input},
+                    timeout=60,
                 )
                 res.raise_for_status()
                 data = res.json()
@@ -118,11 +147,15 @@ if user_input:
                     "role": "assistant",
                     "content": data["answer"],
                     "meta": {
-                        "retrieved_articles": data["retrieved_articles"],
-                        "retrieval_ms": data["retrieval_ms"],
-                        "total_ms": data["total_ms"],
+                        "retrieved_articles": data.get("retrieved_articles", []),
+                        "retrieval_ms": data.get("retrieval_ms", 0),
+                        "total_ms": data.get("total_ms", 0),
+                        "agent_tool_calls": data.get("agent_tool_calls"),
                     },
                 })
                 st.rerun()
+
             except Exception as e:
-                st.error(f"Erreur de connexion à l'API FastAPI ({API_URL}) : {e}")
+                st.error(
+                    f"Erreur de connexion à l'API FastAPI ({API_URL}) : {e}"
+                )

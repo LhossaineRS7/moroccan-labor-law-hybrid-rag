@@ -1,4 +1,3 @@
-from minsearch import Index
 from google.genai import types
 from ingest import load_labor_code_data, build_index
 from tenacity import retry, stop_after_attempt, wait_exponential
@@ -6,7 +5,7 @@ from sentence_transformers import SentenceTransformer
 from elasticsearch import Elasticsearch
 
 documents = load_labor_code_data()
-index = build_index(documents)
+
 
 INSTRUCTIONS = """
 Vous êtes un expert en droit du travail marocain (Loi 65-99).

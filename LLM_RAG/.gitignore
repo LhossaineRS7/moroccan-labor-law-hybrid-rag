@@ -12,4 +12,9 @@ wheels/
 idea/
 .ipynb_checkpoints/
 labor_code_chunks.json
-*.pdf
+
+
+notebook.ipynb
+rag.ipynb
+vector_search.ipynb
+evaluation.ipynb
