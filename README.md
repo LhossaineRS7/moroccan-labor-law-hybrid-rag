@@ -81,7 +81,7 @@ Le mode LLM-as-a-Judge de `evaluation.py` est optionnel. Il fournit au juge le t
 
 ### Interface Streamlit
 
-![Interface de JurisMaroc IA](LLM_RAG/interface_streamlit.png)
+![Interface de JurisMaroc IA](LLM_RAG/interface.png)
 
 ### Dashboard Grafana
 
