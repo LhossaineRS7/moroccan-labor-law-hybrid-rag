@@ -1,0 +1,677 @@
+{
+  "evaluation": "Exploratory comparison on synthetic development questions. This is not a legal-answer accuracy score.",
+  "base_url": "http://localhost:8000",
+  "mode": "both",
+  "max_tool_calls_expected": 4,
+  "sample_size": 10,
+  "selection": "one randomly selected question per article; fixed seed",
+  "summary": {
+    "classic": {
+      "requested": 10,
+      "successful": 10,
+      "failed": 0,
+      "hit_rate_at_5": 0.7,
+      "hit_rate_at_10": 0.8,
+      "mrr_at_10": 0.5916666666666667,
+      "median_request_wall_ms": 3964.35,
+      "p95_request_wall_ms": 29761.48
+    },
+    "agent": {
+      "requested": 10,
+      "successful": 10,
+      "failed": 0,
+      "hit_rate_at_5": 0.6,
+      "hit_rate_at_10": 0.8,
+      "mrr_at_10": 0.4851190476190476,
+      "median_request_wall_ms": 3378.3199999999997,
+      "p95_request_wall_ms": 18337.96,
+      "responses_with_tool_count": 10,
+      "mean_tool_calls": 1.0,
+      "max_tool_calls_observed": 1,
+      "zero_tool_call_responses": 0,
+      "tool_call_budget_violations": 0
+    }
+  },
+  "results": [
+    {
+      "question_id": "64db2aa3213dda8b",
+      "question": "Si un délégué des salariés démissionne ou voit son contrat de travail rompu, que devient son mandat au sein de l'entreprise ?",
+      "expected_article": "435",
+      "classic": {
+        "answer": "Conformément à l'article 435, les fonctions de délégué des salariés prennent fin en cas de démission ou de rupture du contrat de travail.\n\nPar ailleurs, selon l'article 436, lorsqu'un délégué titulaire cesse d'exercer ses fonctions pour l'une de ces raisons, son remplacement est assuré par un membre suppléant de la même catégorie professionnelle et appartenant à la même liste électorale, qui devient alors titulaire jusqu'à l'expiration du mandat de celui qu'il remplace.",
+        "retrieved_articles": [
+          "17",
+          "34",
+          "42",
+          "51",
+          "436",
+          "435",
+          "52",
+          "257",
+          "247",
+          "62"
+        ],
+        "expected_article_rank": 6,
+        "hit_at_5": 0,
+        "hit_at_10": 1,
+        "mrr_at_10": 0.16666666666666666,
+        "agent_tool_calls": null,
+        "api_retrieval_ms": 172.6,
+        "api_total_ms": 7797.1,
+        "request_wall_ms": 29761.48,
+        "response_fields": [
+          "answer",
+          "retrieval_ms",
+          "retrieved_articles",
+          "total_ms"
+        ]
+      },
+      "agent": {
+        "answer": "En cas de démission ou de rupture du contrat de travail, les fonctions de délégué des salariés prennent fin (article 435).\n\nLorsqu'un délégué titulaire cesse d'exercer ses fonctions pour l'une de ces raisons, il est remplacé par un membre suppléant de la même catégorie professionnelle et appartenant à la même liste électorale. Ce suppléant devient alors titulaire jusqu'à l'expiration du mandat de celui qu'il remplace (article 436).",
+        "retrieved_articles": [
+          "435",
+          "33",
+          "34",
+          "436",
+          "51",
+          "58",
+          "544",
+          "301",
+          "433",
+          "246"
+        ],
+        "expected_article_rank": 1,
+        "hit_at_5": 1,
+        "hit_at_10": 1,
+        "mrr_at_10": 1.0,
+        "agent_tool_calls": 1,
+        "api_retrieval_ms": 440.2,
+        "api_total_ms": 3411.4,
+        "request_wall_ms": 3424.0,
+        "response_fields": [
+          "agent_tool_calls",
+          "answer",
+          "retrieval_ms",
+          "retrieved_articles",
+          "total_ms"
+        ]
+      }
+    },
+    {
+      "question_id": "207c5a6160f5ebb3",
+      "question": "Quelles sont les conditions légales pour récupérer le dépôt de garantie que j'ai versé à mon entreprise ?",
+      "expected_article": "29",
+      "classic": {
+        "answer": "Je n'ai pas l'information.",
+        "retrieved_articles": [
+          "28",
+          "73",
+          "162",
+          "488",
+          "350",
+          "30",
+          "2",
+          "518",
+          "495",
+          "75"
+        ],
+        "expected_article_rank": null,
+        "hit_at_5": 0,
+        "hit_at_10": 0,
+        "mrr_at_10": 0.0,
+        "agent_tool_calls": null,
+        "api_retrieval_ms": 847.9,
+        "api_total_ms": 2820.9,
+        "request_wall_ms": 2828.91,
+        "response_fields": [
+          "answer",
+          "retrieval_ms",
+          "retrieved_articles",
+          "total_ms"
+        ]
+      },
+      "agent": {
+        "answer": "Le Code du travail marocain prévoit des dispositions spécifiques concernant le cautionnement versé par un salarié à son employeur :\n\n*   **Dépôt obligatoire :** Tout cautionnement versé par un salarié doit être déposé par l'employeur auprès de la Caisse de dépôt et de gestion (CDG) dans un délai de quinze jours à compter de sa réception (Article 28).\n*   **Traçabilité :** Ce dépôt doit être inscrit sur le registre prévu à l'article 26 du Code du travail et constaté par un certificat de dépôt tenu à la disposition de l'agent chargé de l'inspection du travail (Article 28).\n\nLe Code du travail ne précise pas explicitement les conditions de restitution du cautionnement au salarié dans ses articles, mais il impose ce cadre strict de dépôt sécurisé auprès de la CDG pour garantir les fonds.\n\nJe n'ai pas l'information concernant les modalités spécifiques de récupération (délais ou procédures de demande) au-delà de l'obligation de dépôt auprès de la CDG.",
+        "retrieved_articles": [
+          "513",
+          "482",
+          "512",
+          "488",
+          "519",
+          "520",
+          "483",
+          "362",
+          "28",
+          "489"
+        ],
+        "expected_article_rank": null,
+        "hit_at_5": 0,
+        "hit_at_10": 0,
+        "mrr_at_10": 0.0,
+        "agent_tool_calls": 1,
+        "api_retrieval_ms": 384.0,
+        "api_total_ms": 3322.6,
+        "request_wall_ms": 3332.64,
+        "response_fields": [
+          "agent_tool_calls",
+          "answer",
+          "retrieval_ms",
+          "retrieved_articles",
+          "total_ms"
+        ]
+      }
+    },
+    {
+      "question_id": "a86c04c44155e6df",
+      "question": "Si je démissionne sans effectuer mon préavis, mon employeur a-t-il le droit de déduire le montant correspondant de mon solde de tout compte ?",
+      "expected_article": "255",
+      "classic": {
+        "answer": "Oui. Selon l'article 51, toute rupture du contrat de travail à durée indéterminée sans préavis ou sans que le délai de préavis ait été intégralement observé, emporte l'obligation pour la partie responsable de verser à l'autre partie une indemnité de préavis égale à la rémunération qu'aurait perçue le salarié s'il était demeuré à son poste (sauf si la rupture est motivée par une faute grave).",
+        "retrieved_articles": [
+          "74",
+          "52",
+          "144",
+          "51",
+          "252",
+          "402",
+          "247",
+          "42",
+          "262",
+          "265"
+        ],
+        "expected_article_rank": null,
+        "hit_at_5": 0,
+        "hit_at_10": 0,
+        "mrr_at_10": 0.0,
+        "agent_tool_calls": null,
+        "api_retrieval_ms": 157.1,
+        "api_total_ms": 5096.7,
+        "request_wall_ms": 5099.79,
+        "response_fields": [
+          "answer",
+          "retrieval_ms",
+          "retrieved_articles",
+          "total_ms"
+        ]
+      },
+      "agent": {
+        "answer": "Je n'ai pas l'information.",
+        "retrieved_articles": [
+          "74",
+          "512",
+          "73",
+          "439",
+          "513",
+          "389",
+          "390",
+          "362",
+          "386",
+          "519"
+        ],
+        "expected_article_rank": null,
+        "hit_at_5": 0,
+        "hit_at_10": 0,
+        "mrr_at_10": 0.0,
+        "agent_tool_calls": 1,
+        "api_retrieval_ms": 457.7,
+        "api_total_ms": 2681.8,
+        "request_wall_ms": 2685.61,
+        "response_fields": [
+          "agent_tool_calls",
+          "answer",
+          "retrieval_ms",
+          "retrieved_articles",
+          "total_ms"
+        ]
+      }
+    },
+    {
+      "question_id": "01707c45f9930e73",
+      "question": "Qui est chargé de présider les conseils régionaux et provinciaux dédiés à la promotion de l'emploi ?",
+      "expected_article": "524",
+      "classic": {
+        "answer": "Selon l'article 524 du contexte fourni :\n\n*   **Le conseil régional de la promotion de l'emploi** est placé sous la présidence du gouverneur de la préfecture ou de la province, chef-lieu de région, ou son représentant.\n*   **Le conseil provincial de la promotion de l'emploi** est placé sous la présidence du gouverneur de la préfecture ou de la province.",
+        "retrieved_articles": [
+          "525",
+          "521",
+          "522",
+          "524",
+          "523",
+          "526",
+          "333",
+          "557",
+          "475",
+          "102"
+        ],
+        "expected_article_rank": 4,
+        "hit_at_5": 1,
+        "hit_at_10": 1,
+        "mrr_at_10": 0.25,
+        "agent_tool_calls": null,
+        "api_retrieval_ms": 227.2,
+        "api_total_ms": 24260.9,
+        "request_wall_ms": 24269.1,
+        "response_fields": [
+          "answer",
+          "retrieval_ms",
+          "retrieved_articles",
+          "total_ms"
+        ]
+      },
+      "agent": {
+        "answer": "Conformément à l'article 524 du Code du travail :\n\n*   Le **conseil régional de la promotion de l'emploi** est placé sous la présidence du gouverneur de la préfecture ou de la province, chef-lieu de région, ou son représentant.\n*   Le **conseil provincial de la promotion de l'emploi** est placé sous la présidence du gouverneur de la préfecture ou de la province.",
+        "retrieved_articles": [
+          "521",
+          "512",
+          "525",
+          "524",
+          "520",
+          "513",
+          "522",
+          "439",
+          "526",
+          "511"
+        ],
+        "expected_article_rank": 4,
+        "hit_at_5": 1,
+        "hit_at_10": 1,
+        "mrr_at_10": 0.25,
+        "agent_tool_calls": 1,
+        "api_retrieval_ms": 495.8,
+        "api_total_ms": 5739.5,
+        "request_wall_ms": 5745.63,
+        "response_fields": [
+          "agent_tool_calls",
+          "answer",
+          "retrieval_ms",
+          "retrieved_articles",
+          "total_ms"
+        ]
+      }
+    },
+    {
+      "question_id": "98fa13d293dffdee",
+      "question": "Est-ce que les représentants syndicaux ont leur place dans la composition du comité d'entreprise ?",
+      "expected_article": "465",
+      "classic": {
+        "answer": "Oui, les représentants syndicaux ont leur place dans la composition du comité d'entreprise. Selon l'article 465, le comité d'entreprise comprend un ou deux représentants syndicaux dans l'entreprise, le cas échéant.",
+        "retrieved_articles": [
+          "465",
+          "66",
+          "564",
+          "470",
+          "102",
+          "466",
+          "103",
+          "464",
+          "468",
+          "323"
+        ],
+        "expected_article_rank": 1,
+        "hit_at_5": 1,
+        "hit_at_10": 1,
+        "mrr_at_10": 1.0,
+        "agent_tool_calls": null,
+        "api_retrieval_ms": 275.9,
+        "api_total_ms": 1154.8,
+        "request_wall_ms": 1159.51,
+        "response_fields": [
+          "answer",
+          "retrieval_ms",
+          "retrieved_articles",
+          "total_ms"
+        ]
+      },
+      "agent": {
+        "answer": "Oui, les représentants syndicaux ont leur place dans la composition du comité d'entreprise.\n\nSelon l'article 465 du Code du travail, le comité d'entreprise comprend :\n1. L'employeur ou son représentant ;\n2. Deux délégués des salariés élus par les délégués des salariés de l'entreprise ;\n3. Un ou deux représentants syndicaux dans l'entreprise, le cas échéant.",
+        "retrieved_articles": [
+          "465",
+          "512",
+          "470",
+          "520",
+          "323",
+          "511",
+          "513",
+          "395",
+          "416",
+          "468"
+        ],
+        "expected_article_rank": 1,
+        "hit_at_5": 1,
+        "hit_at_10": 1,
+        "mrr_at_10": 1.0,
+        "agent_tool_calls": 1,
+        "api_retrieval_ms": 495.4,
+        "api_total_ms": 5414.4,
+        "request_wall_ms": 5419.23,
+        "response_fields": [
+          "agent_tool_calls",
+          "answer",
+          "retrieval_ms",
+          "retrieved_articles",
+          "total_ms"
+        ]
+      }
+    },
+    {
+      "question_id": "7deb8d39f7c6c926",
+      "question": "Comment dois-je procéder pour organiser la récupération des heures perdues suite à un jour de repos accordé par notre règlement intérieur pour un événement local ?",
+      "expected_article": "229",
+      "classic": {
+        "answer": "Pour organiser la récupération des heures perdues suite à un repos accordé pour un événement local, vous devez suivre les dispositions des articles 229 et 227 du Code du travail :\n\n1.  **Consultation :** Vous devez consulter les délégués des salariés et, le cas échéant, les représentants des syndicats dans l'entreprise.\n2.  **Délai :** La récupération doit s'effectuer dans le courant des trente jours qui suivent le jour de repos accordé.\n3.  **Limites de durée :**\n    *   La récupération ne peut pas avoir pour effet de porter la durée du travail au-delà de dix heures par jour.\n    *   Elle ne peut pas être effectuée le jour où le salarié doit bénéficier de son repos hebdomadaire (sauf si la récupération est effectuée le jour du repos hebdomadaire en usage dans l'établissement, à condition que ce jour ne coïncide pas avec un jour de fête payé).\n4.  **Information :** Vous devez informer par écrit l'agent chargé de l'inspection du travail des dates auxquelles aura lieu la récupération.\n\nLe non-respect de ces conditions ou le défaut d'information de l'inspection du travail expose l'employeur à des sanctions pénales (amendes prévues à l'article 230).",
+        "retrieved_articles": [
+          "229",
+          "227",
+          "189",
+          "201",
+          "213",
+          "230",
+          "215",
+          "192",
+          "49",
+          "205"
+        ],
+        "expected_article_rank": 1,
+        "hit_at_5": 1,
+        "hit_at_10": 1,
+        "mrr_at_10": 1.0,
+        "agent_tool_calls": null,
+        "api_retrieval_ms": 487.3,
+        "api_total_ms": 2361.6,
+        "request_wall_ms": 2369.23,
+        "response_fields": [
+          "answer",
+          "retrieval_ms",
+          "retrieved_articles",
+          "total_ms"
+        ]
+      },
+      "agent": {
+        "answer": "Conformément à l'article 229 du Code du travail, lorsqu'un repos est accordé aux salariés pour des jours de fêtes ou des événements locaux en vertu du règlement intérieur, la récupération des heures perdues doit s'effectuer dans les conditions prévues à l'article 227.\n\nVoici la procédure à suivre selon l'article 227 :\n\n1.  **Consultation :** Vous devez consulter les délégués des salariés et, le cas échéant, les représentants des syndicats dans l'entreprise.\n2.  **Délai :** La récupération doit s'effectuer dans le courant des trente jours qui suivent le jour de repos accordé.\n3.  **Limites :**\n    *   La récupération ne peut pas être effectuée le jour où le salarié doit bénéficier de son repos hebdomadaire (sauf si ce jour est le jour de repos hebdomadaire en usage dans l'établissement, sous réserve qu'il ne coïncide pas avec un jour de fête payé).\n    *   La récupération ne peut pas avoir pour effet de porter la durée du travail au-delà de dix heures par jour.\n4.  **Information :** L'employeur doit informer par écrit l'agent chargé de l'inspection du travail des dates auxquelles aura lieu la récupération.",
+        "retrieved_articles": [
+          "189",
+          "439",
+          "229",
+          "512",
+          "513",
+          "348",
+          "227",
+          "511",
+          "175",
+          "520"
+        ],
+        "expected_article_rank": 3,
+        "hit_at_5": 1,
+        "hit_at_10": 1,
+        "mrr_at_10": 0.3333333333333333,
+        "agent_tool_calls": 1,
+        "api_retrieval_ms": 258.5,
+        "api_total_ms": 3176.1,
+        "request_wall_ms": 3179.23,
+        "response_fields": [
+          "agent_tool_calls",
+          "answer",
+          "retrieval_ms",
+          "retrieved_articles",
+          "total_ms"
+        ]
+      }
+    },
+    {
+      "question_id": "a542582a608a1ff9",
+      "question": "Quelles sont les limites légales en termes d'horaires journaliers si mon entreprise décide de récupérer les heures d'un jour férié ?",
+      "expected_article": "227",
+      "classic": {
+        "answer": "Conformément à l'article 227 du Code du travail, la récupération des heures de travail perdues en raison d'un jour férié ne peut avoir pour effet de porter la durée du travail au-delà de dix heures par jour.",
+        "retrieved_articles": [
+          "227",
+          "49",
+          "222",
+          "223",
+          "224",
+          "201",
+          "366",
+          "221",
+          "229",
+          "218"
+        ],
+        "expected_article_rank": 1,
+        "hit_at_5": 1,
+        "hit_at_10": 1,
+        "mrr_at_10": 1.0,
+        "agent_tool_calls": null,
+        "api_retrieval_ms": 214.7,
+        "api_total_ms": 13884.9,
+        "request_wall_ms": 27118.96,
+        "response_fields": [
+          "answer",
+          "retrieval_ms",
+          "retrieved_articles",
+          "total_ms"
+        ]
+      },
+      "agent": {
+        "answer": "Conformément à l'article 227 du Code du travail, la récupération des heures de travail perdues en raison d'un jour férié est soumise aux limites suivantes :\n\n*   **Limite journalière :** La récupération ne peut en aucun cas avoir pour effet de porter la durée du travail au-delà de **dix heures par jour**.\n*   **Délai :** La récupération doit être effectuée dans le courant des trente jours qui suivent le jour férié.\n*   **Interdictions :** La récupération ne peut pas être effectuée le jour où le salarié doit bénéficier de son repos hebdomadaire (sauf dans le cas spécifique prévu par l'article 227, alinéa 2, concernant le jour de repos hebdomadaire en usage dans l'établissement, sous réserve qu'il ne coïncide pas avec un jour de fête payé).\n*   **Procédure :** L'employeur doit consulter les délégués des salariés et, le cas échéant, les représentants des syndicats dans l'entreprise, et informer par écrit l'agent chargé de l'inspection du travail des dates auxquelles aura lieu la récupération.",
+        "retrieved_articles": [
+          "227",
+          "439",
+          "230",
+          "512",
+          "218",
+          "511",
+          "229",
+          "513",
+          "221",
+          "222"
+        ],
+        "expected_article_rank": 1,
+        "hit_at_5": 1,
+        "hit_at_10": 1,
+        "mrr_at_10": 1.0,
+        "agent_tool_calls": 1,
+        "api_retrieval_ms": 638.6,
+        "api_total_ms": 2710.5,
+        "request_wall_ms": 2723.38,
+        "response_fields": [
+          "agent_tool_calls",
+          "answer",
+          "retrieval_ms",
+          "retrieved_articles",
+          "total_ms"
+        ]
+      }
+    },
+    {
+      "question_id": "ef8de169995edff8",
+      "question": "Quels sont les types de titres financiers autorisés si je souhaite constituer un cautionnement auprès de mon employeur ?",
+      "expected_article": "27",
+      "classic": {
+        "answer": "Si vous souhaitez constituer un cautionnement sous forme de titres, vous ne pouvez utiliser que des titres émis par l'État ou jouissant de sa garantie, conformément à l'article 27 de la loi 65-99.",
+        "retrieved_articles": [
+          "27",
+          "488",
+          "30",
+          "31",
+          "386",
+          "26",
+          "8",
+          "378",
+          "2",
+          "376"
+        ],
+        "expected_article_rank": 1,
+        "hit_at_5": 1,
+        "hit_at_10": 1,
+        "mrr_at_10": 1.0,
+        "agent_tool_calls": null,
+        "api_retrieval_ms": 181.7,
+        "api_total_ms": 1785.1,
+        "request_wall_ms": 1789.82,
+        "response_fields": [
+          "answer",
+          "retrieval_ms",
+          "retrieved_articles",
+          "total_ms"
+        ]
+      },
+      "agent": {
+        "answer": "Si vous souhaitez constituer un cautionnement auprès de votre employeur sous forme de titres, conformément à l'article 27 du Code du travail, vous ne pouvez utiliser que des titres émis par l'État ou des titres jouissant de sa garantie.",
+        "retrieved_articles": [
+          "27",
+          "512",
+          "513",
+          "31",
+          "519",
+          "362",
+          "26",
+          "520",
+          "71",
+          "29"
+        ],
+        "expected_article_rank": 1,
+        "hit_at_5": 1,
+        "hit_at_10": 1,
+        "mrr_at_10": 1.0,
+        "agent_tool_calls": 1,
+        "api_retrieval_ms": 327.6,
+        "api_total_ms": 2098.1,
+        "request_wall_ms": 2103.98,
+        "response_fields": [
+          "agent_tool_calls",
+          "answer",
+          "retrieval_ms",
+          "retrieved_articles",
+          "total_ms"
+        ]
+      }
+    },
+    {
+      "question_id": "0a7df8b0be5f6167",
+      "question": "Est-ce que mon employeur a le droit de mettre fin à mon contrat de travail à durée indéterminée de sa propre initiative ?",
+      "expected_article": "34",
+      "classic": {
+        "answer": "Oui, selon l'article 34 du Code du travail, le contrat de travail à durée indéterminée peut cesser par la volonté de l'employeur, sous réserve du respect des dispositions relatives au délai de préavis.",
+        "retrieved_articles": [
+          "34",
+          "42",
+          "52",
+          "16",
+          "33",
+          "51",
+          "19",
+          "83",
+          "43",
+          "17"
+        ],
+        "expected_article_rank": 1,
+        "hit_at_5": 1,
+        "hit_at_10": 1,
+        "mrr_at_10": 1.0,
+        "agent_tool_calls": null,
+        "api_retrieval_ms": 164.2,
+        "api_total_ms": 1160.0,
+        "request_wall_ms": 1163.66,
+        "response_fields": [
+          "answer",
+          "retrieval_ms",
+          "retrieved_articles",
+          "total_ms"
+        ]
+      },
+      "agent": {
+        "answer": "Oui, l'employeur a le droit de mettre fin à un contrat de travail à durée indéterminée de sa propre initiative, sous réserve du respect des dispositions légales relatives au délai de préavis et aux autres règles prévues par le Code du travail (Article 34).",
+        "retrieved_articles": [
+          "52",
+          "512",
+          "513",
+          "42",
+          "17",
+          "511",
+          "34",
+          "16",
+          "19",
+          "439"
+        ],
+        "expected_article_rank": 7,
+        "hit_at_5": 0,
+        "hit_at_10": 1,
+        "mrr_at_10": 0.14285714285714285,
+        "agent_tool_calls": 1,
+        "api_retrieval_ms": 131.6,
+        "api_total_ms": 18334.6,
+        "request_wall_ms": 18337.96,
+        "response_fields": [
+          "agent_tool_calls",
+          "answer",
+          "retrieval_ms",
+          "retrieved_articles",
+          "total_ms"
+        ]
+      }
+    },
+    {
+      "question_id": "1264a1181c992c96",
+      "question": "Une fois qu'un accord de conciliation a été signé entre mon employeur et moi, est-ce qu'il a une valeur juridique contraignante ou peut-il être remis en cause ?",
+      "expected_article": "581",
+      "classic": {
+        "answer": "Selon le contexte fourni, la valeur juridique d'un accord de conciliation dépend du cadre dans lequel il est conclu :\n\n*   **Concernant les conflits collectifs :** L'article 581 dispose que l'accord de conciliation a force exécutoire, conformément aux dispositions du Code de procédure civile.\n*   **Concernant la conciliation préliminaire en cas de licenciement (individuel) :** L'article 41 précise que l'accord obtenu dans ce cadre est réputé définitif et n'est pas susceptible de recours devant les tribunaux.",
+        "retrieved_articles": [
+          "359",
+          "581",
+          "50",
+          "15",
+          "41",
+          "413",
+          "131",
+          "563",
+          "550",
+          "560"
+        ],
+        "expected_article_rank": 2,
+        "hit_at_5": 1,
+        "hit_at_10": 1,
+        "mrr_at_10": 0.5,
+        "agent_tool_calls": null,
+        "api_retrieval_ms": 211.5,
+        "api_total_ms": 27862.8,
+        "request_wall_ms": 27870.0,
+        "response_fields": [
+          "answer",
+          "retrieval_ms",
+          "retrieved_articles",
+          "total_ms"
+        ]
+      },
+      "agent": {
+        "answer": "La valeur juridique d'un accord de conciliation dépend du contexte dans lequel il a été conclu :\n\n*   **Dans le cadre d'un conflit collectif du travail :** Selon l'article 581, l'accord de conciliation a force exécutoire, conformément aux dispositions du Code de procédure civile.\n*   **Dans le cadre d'une transaction individuelle :** L'article 76 précise que la transaction est un contrat par lequel les parties terminent ou préviennent une contestation moyennant la renonciation de chacune d'elles à une partie de ses prétentions réciproques. Le quitus ou la conciliation est considéré, conformément à l'article 1098 du Code des obligations et contrats, comme un simple document constatant les sommes qui y sont portées.",
+        "retrieved_articles": [
+          "76",
+          "512",
+          "556",
+          "520",
+          "513",
+          "567",
+          "362",
+          "581",
+          "416",
+          "565"
+        ],
+        "expected_article_rank": 8,
+        "hit_at_5": 0,
+        "hit_at_10": 1,
+        "mrr_at_10": 0.125,
+        "agent_tool_calls": 1,
+        "api_retrieval_ms": 163.8,
+        "api_total_ms": 17804.8,
+        "request_wall_ms": 17809.75,
+        "response_fields": [
+          "agent_tool_calls",
+          "answer",
+          "retrieval_ms",
+          "retrieved_articles",
+          "total_ms"
+        ]
+      }
+    }
+  ]
+}

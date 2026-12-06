@@ -1,0 +1,482 @@
+{
+  "evaluation": "Exploratory comparison on synthetic development questions. This is not a legal-answer accuracy score.",
+  "base_url": "http://localhost:8000",
+  "mode": "both",
+  "max_tool_calls_expected": 4,
+  "sample_size": 5,
+  "selection": "one randomly selected question per article; fixed seed",
+  "summary": {
+    "classic": {
+      "requested": 5,
+      "successful": 5,
+      "failed": 0,
+      "hit_rate_at_5": 0.4,
+      "hit_rate_at_10": 0.6,
+      "mrr_at_10": 0.2833333333333333,
+      "median_request_wall_ms": 1064.43,
+      "p95_request_wall_ms": 1628.16
+    },
+    "agent": {
+      "requested": 5,
+      "successful": 5,
+      "failed": 0,
+      "hit_rate_at_5": 0.6,
+      "hit_rate_at_10": 0.6,
+      "mrr_at_10": 0.45,
+      "median_request_wall_ms": 2368.15,
+      "p95_request_wall_ms": 2783.17,
+      "responses_with_tool_count": 5,
+      "mean_tool_calls": 1.0,
+      "max_tool_calls_observed": 1,
+      "zero_tool_call_responses": 0,
+      "tool_call_budget_violations": 0
+    }
+  },
+  "results": [
+    {
+      "question_id": "64db2aa3213dda8b",
+      "question": "Si un délégué des salariés démissionne ou voit son contrat de travail rompu, que devient son mandat au sein de l'entreprise ?",
+      "expected_article": "435",
+      "classic": {
+        "answer": "Conformément à l'article 435, les fonctions de délégué des salariés prennent fin en cas de démission ou de rupture du contrat de travail.\n\nPar ailleurs, selon l'article 436, lorsqu'un délégué titulaire cesse d'exercer ses fonctions pour ces raisons, son remplacement est assuré par un membre suppléant de la même catégorie professionnelle et appartenant à la même liste électorale, qui devient alors titulaire jusqu'à l'expiration du mandat de celui qu'il remplace.",
+        "retrieved_articles": [
+          "17",
+          "34",
+          "42",
+          "51",
+          "436",
+          "435",
+          "52",
+          "257",
+          "247",
+          "62"
+        ],
+        "expected_article_rank": 6,
+        "hit_at_5": 0,
+        "hit_at_10": 1,
+        "mrr_at_10": 0.16666666666666666,
+        "agent_tool_calls": null,
+        "tool_trace": [],
+        "api_retrieval_ms": 138.81,
+        "api_total_ms": 1052.32,
+        "request_wall_ms": 1064.43,
+        "response_fields": [
+          "answer",
+          "llm_ms",
+          "retrieval_ms",
+          "retrieved_articles",
+          "total_ms"
+        ]
+      },
+      "agent": {
+        "answer": "Conformément à l'article 435 du Code du travail, les fonctions de délégué des salariés prennent fin en cas de démission ou de rupture du contrat de travail.\n\nLorsqu'un délégué titulaire cesse d'exercer ses fonctions pour l'une de ces raisons, il est remplacé par un membre suppléant de la même catégorie professionnelle et appartenant à la même liste électorale. Ce suppléant devient alors titulaire jusqu'à l'expiration du mandat de celui qu'il remplace (article 436).",
+        "retrieved_articles": [
+          "435",
+          "33",
+          "34",
+          "436",
+          "51",
+          "301",
+          "58",
+          "246",
+          "433",
+          "544"
+        ],
+        "expected_article_rank": 1,
+        "hit_at_5": 1,
+        "hit_at_10": 1,
+        "mrr_at_10": 1.0,
+        "agent_tool_calls": 1,
+        "tool_trace": [
+          {
+            "step": 1,
+            "query": "fin mandat délégué des salariés démission rupture contrat",
+            "articles_returned": [
+              "435",
+              "33",
+              "34",
+              "436",
+              "51",
+              "301",
+              "58",
+              "246",
+              "433",
+              "544"
+            ],
+            "search_ms": 73.63,
+            "executed": true,
+            "status": "ok"
+          }
+        ],
+        "api_retrieval_ms": 73.63,
+        "api_total_ms": 2364.72,
+        "request_wall_ms": 2368.15,
+        "response_fields": [
+          "agent_tool_calls",
+          "answer",
+          "llm_ms",
+          "retrieval_ms",
+          "retrieved_articles",
+          "tool_trace",
+          "total_ms"
+        ]
+      }
+    },
+    {
+      "question_id": "207c5a6160f5ebb3",
+      "question": "Quelles sont les conditions légales pour récupérer le dépôt de garantie que j'ai versé à mon entreprise ?",
+      "expected_article": "29",
+      "classic": {
+        "answer": "Je n'ai pas l'information.",
+        "retrieved_articles": [
+          "28",
+          "73",
+          "162",
+          "488",
+          "350",
+          "30",
+          "2",
+          "518",
+          "495",
+          "75"
+        ],
+        "expected_article_rank": null,
+        "hit_at_5": 0,
+        "hit_at_10": 0,
+        "mrr_at_10": 0.0,
+        "agent_tool_calls": null,
+        "tool_trace": [],
+        "api_retrieval_ms": 100.12,
+        "api_total_ms": 935.28,
+        "request_wall_ms": 938.37,
+        "response_fields": [
+          "answer",
+          "llm_ms",
+          "retrieval_ms",
+          "retrieved_articles",
+          "total_ms"
+        ]
+      },
+      "agent": {
+        "answer": "Je n'ai pas l'information.\n\nLe Code du travail marocain (Loi 65-99) mentionne l'obligation pour l'employeur de déposer le cautionnement reçu d'un salarié auprès de la Caisse de dépôt et de gestion (Article 28), mais il ne précise pas les conditions légales ou les modalités spécifiques pour la récupération de ce dépôt par le salarié.",
+        "retrieved_articles": [
+          "513",
+          "482",
+          "512",
+          "488",
+          "519",
+          "520",
+          "483",
+          "362",
+          "28",
+          "489"
+        ],
+        "expected_article_rank": null,
+        "hit_at_5": 0,
+        "hit_at_10": 0,
+        "mrr_at_10": 0.0,
+        "agent_tool_calls": 1,
+        "tool_trace": [
+          {
+            "step": 1,
+            "query": "dépôt de garantie caution salarié code du travail marocain",
+            "articles_returned": [
+              "513",
+              "482",
+              "512",
+              "488",
+              "519",
+              "520",
+              "483",
+              "362",
+              "28",
+              "489"
+            ],
+            "search_ms": 359.39,
+            "executed": true,
+            "status": "ok"
+          }
+        ],
+        "api_retrieval_ms": 359.39,
+        "api_total_ms": 2393.75,
+        "request_wall_ms": 2399.02,
+        "response_fields": [
+          "agent_tool_calls",
+          "answer",
+          "llm_ms",
+          "retrieval_ms",
+          "retrieved_articles",
+          "tool_trace",
+          "total_ms"
+        ]
+      }
+    },
+    {
+      "question_id": "a86c04c44155e6df",
+      "question": "Si je démissionne sans effectuer mon préavis, mon employeur a-t-il le droit de déduire le montant correspondant de mon solde de tout compte ?",
+      "expected_article": "255",
+      "classic": {
+        "answer": "Oui. Selon l'article 51 du Code du travail, toute rupture du contrat de travail à durée indéterminée sans préavis ou sans que le délai de préavis ait été intégralement observé, emporte l'obligation pour la partie responsable de verser à l'autre partie une indemnité de préavis égale à la rémunération qu'aurait perçue le salarié s'il était demeuré à son poste (sauf si la rupture est motivée par une faute grave).",
+        "retrieved_articles": [
+          "74",
+          "52",
+          "144",
+          "51",
+          "252",
+          "402",
+          "247",
+          "42",
+          "262",
+          "265"
+        ],
+        "expected_article_rank": null,
+        "hit_at_5": 0,
+        "hit_at_10": 0,
+        "mrr_at_10": 0.0,
+        "agent_tool_calls": null,
+        "tool_trace": [],
+        "api_retrieval_ms": 127.85,
+        "api_total_ms": 1623.29,
+        "request_wall_ms": 1628.16,
+        "response_fields": [
+          "answer",
+          "llm_ms",
+          "retrieval_ms",
+          "retrieved_articles",
+          "total_ms"
+        ]
+      },
+      "agent": {
+        "answer": "Je n'ai pas l'information. Les articles retournés par la recherche ne traitent pas spécifiquement de la possibilité pour l'employeur de déduire le montant du préavis non effectué du solde de tout compte en cas de démission.",
+        "retrieved_articles": [
+          "74",
+          "512",
+          "73",
+          "439",
+          "513",
+          "390",
+          "389",
+          "362",
+          "386",
+          "520"
+        ],
+        "expected_article_rank": null,
+        "hit_at_5": 0,
+        "hit_at_10": 0,
+        "mrr_at_10": 0.0,
+        "agent_tool_calls": 1,
+        "tool_trace": [
+          {
+            "step": 1,
+            "query": "démission sans préavis retenue sur salaire solde de tout compte Code du travail marocain",
+            "articles_returned": [
+              "74",
+              "512",
+              "73",
+              "439",
+              "513",
+              "390",
+              "389",
+              "362",
+              "386",
+              "520"
+            ],
+            "search_ms": 269.05,
+            "executed": true,
+            "status": "ok"
+          }
+        ],
+        "api_retrieval_ms": 269.05,
+        "api_total_ms": 2056.11,
+        "request_wall_ms": 2064.51,
+        "response_fields": [
+          "agent_tool_calls",
+          "answer",
+          "llm_ms",
+          "retrieval_ms",
+          "retrieved_articles",
+          "tool_trace",
+          "total_ms"
+        ]
+      }
+    },
+    {
+      "question_id": "01707c45f9930e73",
+      "question": "Qui est chargé de présider les conseils régionaux et provinciaux dédiés à la promotion de l'emploi ?",
+      "expected_article": "524",
+      "classic": {
+        "answer": "Selon l'article 524 du Code du travail :\n\n*   Le **conseil régional de la promotion de l'emploi** est placé sous la présidence du gouverneur de la préfecture ou de la province, chef-lieu de région, ou son représentant.\n*   Le **conseil provincial de la promotion de l'emploi** est placé sous la présidence du gouverneur de la préfecture ou de la province.",
+        "retrieved_articles": [
+          "525",
+          "521",
+          "522",
+          "524",
+          "523",
+          "526",
+          "333",
+          "557",
+          "475",
+          "102"
+        ],
+        "expected_article_rank": 4,
+        "hit_at_5": 1,
+        "hit_at_10": 1,
+        "mrr_at_10": 0.25,
+        "agent_tool_calls": null,
+        "tool_trace": [],
+        "api_retrieval_ms": 115.48,
+        "api_total_ms": 1232.71,
+        "request_wall_ms": 1238.16,
+        "response_fields": [
+          "answer",
+          "llm_ms",
+          "retrieval_ms",
+          "retrieved_articles",
+          "total_ms"
+        ]
+      },
+      "agent": {
+        "answer": "Selon l'article 524 du Code du travail marocain, la présidence des conseils de la promotion de l'emploi est organisée comme suit :\n\n*   **Conseil régional de la promotion de l'emploi :** il est placé sous la présidence du gouverneur de la préfecture ou de la province, chef-lieu de région, ou de son représentant.\n*   **Conseil provincial de la promotion de l'emploi :** il est placé sous la présidence du gouverneur de la préfecture ou de la province concernée.",
+        "retrieved_articles": [
+          "521",
+          "512",
+          "525",
+          "524",
+          "520",
+          "513",
+          "522",
+          "439",
+          "526",
+          "511"
+        ],
+        "expected_article_rank": 4,
+        "hit_at_5": 1,
+        "hit_at_10": 1,
+        "mrr_at_10": 0.25,
+        "agent_tool_calls": 1,
+        "tool_trace": [
+          {
+            "step": 1,
+            "query": "présidence conseils régionaux et provinciaux promotion de l'emploi Code du travail marocain",
+            "articles_returned": [
+              "521",
+              "512",
+              "525",
+              "524",
+              "520",
+              "513",
+              "522",
+              "439",
+              "526",
+              "511"
+            ],
+            "search_ms": 474.01,
+            "executed": true,
+            "status": "ok"
+          }
+        ],
+        "api_retrieval_ms": 474.01,
+        "api_total_ms": 2165.59,
+        "request_wall_ms": 2170.99,
+        "response_fields": [
+          "agent_tool_calls",
+          "answer",
+          "llm_ms",
+          "retrieval_ms",
+          "retrieved_articles",
+          "tool_trace",
+          "total_ms"
+        ]
+      }
+    },
+    {
+      "question_id": "98fa13d293dffdee",
+      "question": "Est-ce que les représentants syndicaux ont leur place dans la composition du comité d'entreprise ?",
+      "expected_article": "465",
+      "classic": {
+        "answer": "Oui, conformément à l'article 465 du Code du travail, le comité d'entreprise comprend un ou deux représentants syndicaux dans l'entreprise, le cas échéant.",
+        "retrieved_articles": [
+          "465",
+          "66",
+          "564",
+          "470",
+          "102",
+          "466",
+          "103",
+          "464",
+          "468",
+          "323"
+        ],
+        "expected_article_rank": 1,
+        "hit_at_5": 1,
+        "hit_at_10": 1,
+        "mrr_at_10": 1.0,
+        "agent_tool_calls": null,
+        "tool_trace": [],
+        "api_retrieval_ms": 84.38,
+        "api_total_ms": 821.11,
+        "request_wall_ms": 824.54,
+        "response_fields": [
+          "answer",
+          "llm_ms",
+          "retrieval_ms",
+          "retrieved_articles",
+          "total_ms"
+        ]
+      },
+      "agent": {
+        "answer": "Oui, les représentants syndicaux ont leur place dans la composition du comité d'entreprise.\n\nSelon l'article 465 du Code du travail, le comité d'entreprise comprend :\n1. L'employeur ou son représentant ;\n2. Deux délégués des salariés élus par les délégués des salariés de l'entreprise ;\n3. Un ou deux représentants syndicaux dans l'entreprise, le cas échéant.",
+        "retrieved_articles": [
+          "465",
+          "512",
+          "470",
+          "520",
+          "323",
+          "511",
+          "513",
+          "395",
+          "416",
+          "468"
+        ],
+        "expected_article_rank": 1,
+        "hit_at_5": 1,
+        "hit_at_10": 1,
+        "mrr_at_10": 1.0,
+        "agent_tool_calls": 1,
+        "tool_trace": [
+          {
+            "step": 1,
+            "query": "composition comité d'entreprise représentants syndicaux Code du travail marocain",
+            "articles_returned": [
+              "465",
+              "512",
+              "470",
+              "520",
+              "323",
+              "511",
+              "513",
+              "395",
+              "416",
+              "468"
+            ],
+            "search_ms": 587.1,
+            "executed": true,
+            "status": "ok"
+          }
+        ],
+        "api_retrieval_ms": 587.1,
+        "api_total_ms": 2777.25,
+        "request_wall_ms": 2783.17,
+        "response_fields": [
+          "agent_tool_calls",
+          "answer",
+          "llm_ms",
+          "retrieval_ms",
+          "retrieved_articles",
+          "tool_trace",
+          "total_ms"
+        ]
+      }
+    }
+  ]
+}
